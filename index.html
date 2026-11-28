@@ -1,0 +1,444 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PVE TOMSK — DayZ PVE Сервер</title>
+<meta name="description" content="PVE-сервер DayZ: выживание, строительство, зомби-боссы, аирдропы, трейдеры с рублями, заражённые зоны и атмосфера.">
+<style>
+  :root{
+    --bg:#0e1116;
+    --panel:#161b23;
+    --panel2:#1c2230;
+    --line:#2a3242;
+    --text:#e6e9ef;
+    --muted:#9aa4b3;
+    --accent:#c9a24b;
+    --accent2:#7fae5a;
+    --danger:#c6504a;
+    --hl:#f0d489;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.55}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;z-index:10;background:rgba(14,17,22,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 0}
+  .brand{font-weight:700;color:var(--hl);margin-right:auto;letter-spacing:.4px}
+  nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:6px;font-size:.92rem}
+  nav a:hover{color:var(--text);background:var(--panel2)}
+  .hero{position:relative;padding:70px 0 60px;border-bottom:1px solid var(--line);background:radial-gradient(1200px 340px at 50% -40px, rgba(201,162,75,.14), transparent);overflow:hidden}
+  .hero .watermark{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:clamp(1.5rem,5vw,4rem);font-weight:900;letter-spacing:.02em;color:rgba(201,162,75,.08);line-height:1.2;pointer-events:none;user-select:none;z-index:0;opacity:.9;white-space:nowrap}
+  .hero .wrap{position:relative;z-index:1}
+  .hero .tag{display:inline-block;border:1px solid var(--accent);color:var(--accent);padding:3px 12px;border-radius:20px;font-size:.8rem;letter-spacing:1px;margin-bottom:18px}
+  h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;color:#fff;line-height:1.15}
+  .hero p{color:var(--muted);max-width:640px;margin-top:14px;font-size:1.05rem}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .btn{display:inline-block;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn.primary{background:var(--accent);color:#14100a}
+  .btn.ghost{border:1px solid var(--line);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--hl)}
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:1.6rem;color:#fff;margin-bottom:8px}
+  .sub{color:var(--muted);margin-bottom:28px;max-width:700px}
+  .grid{display:grid;gap:18px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+  .card h3{color:var(--hl);font-size:1.05rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.93rem}
+  ul.rules{list-style:none;display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:720px){ ul.rules{grid-template-columns:1fr 1fr} }
+  ul.rules li{background:var(--panel);border-left:3px solid var(--accent);padding:12px 16px;border-radius:6px}
+  ul.rules b{color:#fff}
+  .modtable{width:100%;border-collapse:collapse;font-size:.9rem}
+  .modtable th,.modtable td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .modtable th{color:var(--muted);font-weight:600;text-transform:uppercase;font-size:.76rem;letter-spacing:.6px}
+  .modtable td:first-child{color:var(--hl);white-space:nowrap;font-family:Consolas,monospace;font-size:.85rem}
+  .cat{display:inline-block;font-size:.72rem;padding:2px 9px;border-radius:12px;background:var(--panel2);color:var(--muted);border:1px solid var(--line)}
+  .cat.core{color:var(--accent2);border-color:var(--accent2)}
+  .drop{display:grid;gap:14px}
+  .trader{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+  .trader .trow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .trader .loc{color:var(--accent);font-weight:700}
+  .trader code{color:var(--hl);font-family:Consolas,monospace;font-size:.85rem;background:var(--panel2);padding:2px 8px;border-radius:5px;white-space:nowrap}
+  footer{padding:34px 0;color:var(--muted);font-size:.88rem}
+  .muted{color:var(--muted)}
+  .ip{white-space:nowrap}
+  section{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+  section.visible{opacity:1;transform:none}
+  #toTop{position:fixed;right:18px;bottom:18px;z-index:50;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#14100a;border:none;cursor:pointer;font-size:1.2rem;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s,transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+  #toTop.show{opacity:1;visibility:visible}
+  #toTop:hover{transform:translateY(-2px)}
+  @media (prefers-reduced-motion: reduce){ section{opacity:1;transform:none;transition:none} }
+  .discord{background:#5865F2;color:#fff}
+  .discord:hover{background:#4853d6}
+  #copyIpBtn{background:var(--panel);border:1px solid var(--line);color:var(--text);transition:border-color .15s,color .15s,background .15s}
+  #copyIpBtn:hover{border-color:var(--accent);color:var(--hl);background:var(--panel2)}
+  @media (max-width:640px){
+    h1{font-size:1.7rem}
+    .modtable td:first-child{white-space:normal}
+  }
+  @media print{
+    body{background:#fff;color:#000}
+    header,nav,.btn,footer{display:none}
+    .card,.trader,ul.rules li{background:none;border:1px solid #999}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <span class="brand">PVE TOMSK</span>
+      <a href="#about">О сервере</a>
+      <a href="#rules">Правила</a>
+      <a href="#start">Новичкам</a>
+      <a href="#guides">Гайды</a>
+      <a href="#traders">Трейдеры</a>
+      <a href="#community">Сообщество</a>
+      <a href="#support">Поддержка</a>
+      <a href="#join">Играть</a>
+      <a href="#join" class="ip" style="border:1px solid var(--accent);color:var(--accent);padding:5px 12px;border-radius:20px;font-family:Consolas,monospace;font-size:.85rem">92.118.11.49:28447</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="watermark">DAYZ PVE TOMSK</div>
+  <div class="wrap">
+    <span class="tag">PVE • ЧЕРНОРУС • EXPANSION</span>
+    <h1>Выживи в мире, который не спит</h1>
+    <p>Зомби-боссы, заражённые зоны, аирдропы и караваны. Строй свою базу, копи рубли в трейдерах, прокачивай навыки и держись при наступлении кровавой луны.</p>
+    <div class="cta">
+      <a class="btn primary" href="#join">Как подключиться</a>
+      <a class="btn ghost" href="#traders">Координаты трейдеров</a>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="wrap">
+    <h2>О сервере</h2>
+    <p class="sub">Уютный PVE-опыт без вечного стресса про рейд: здесь игрок против мира, а друг против друга — только добровольно.</p>
+    <div class="grid g3">
+      <div class="card"><h3>PVE-культура</h3><p>Никаких рейдов и 24/7-гринда против других игроков. Основной вызов — сам Чернорус: зомби, мутанты, голод, холод.</p></div>
+      <div class="card"><h3>Богатая экономика</h3><p>Трейдеры «от Джонса» работают на рублях MAODev. Рыбалка, фермерство, охота и торговля дают тебе цель на месяцы.</p></div>
+      <div class="card"><h3>Живой мир</h3><p>Падающие самолёты, аирдропы, заражённые зоны, боссы и кровавая луна. Карта никогда не бывает «пустой».</p></div>
+      <div class="card"><h3>Стройка без боли</h3><p>Модульные конструкции, солнечные панели, подземные бункеры и острова. Обустраивай базу по-настоящему.</p></div>
+      <div class="card"><h3>Прокачка</h3><p>Дерево навыков Zens: чем дольше живёшь — тем сильнее выживаешь.</p></div>
+      <div class="card"><h3>Атмосфера</h3><p>Поздняя осень, утренний туман, звуки радио и вспышки вдали. Погода работает на настроение.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stats">
+  <div class="wrap">
+    <h2>PVE TOMSK в цифрах</h2>
+    <p class="sub">Главное о сервере коротко — и немного атмосферы.</p>
+    <div class="grid g3">
+      <div class="card" style="text-align:center"><h3 style="font-size:2rem;color:var(--hl)">70+</h3><p>Модов для выживания, строительства и событий.</p></div>
+      <div class="card" style="text-align:center"><h3 style="font-size:2rem;color:var(--hl)">PVE</h3><p>Игрок против мира, без рейдов и токсичности.</p></div>
+      <div class="card" style="text-align:center"><h3 style="font-size:2rem;color:var(--hl)">24/7</h3><p>Сервер работает круглосуточно — заходи в любой момент.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <h2>Галерея</h2>
+    <p class="sub">Кадры с нашего сервера — база, техника и события.</p>
+    <div class="grid g3">
+      <figure style="margin:0">
+        <img src="img/base.jpg" alt="База игрока с домом, техникой и солнечной панелью" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">
+        <figcaption class="muted" style="font-size:.82rem;margin-top:8px">🖼 База: дом, техника и солнечная панель</figcaption>
+      </figure>
+      <figure style="margin:0">
+        <img src="img/airdrop.jpg" alt="Аирдроп у Березино" style="width:100%;border-radius:10px;border:1px solid var(--line);display:block">
+        <figcaption class="muted" style="font-size:.82rem;margin-top:8px">🖼 Аирдроп у Березино</figcaption>
+      </figure>
+      <div class="card" style="min-height:180px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-style:dashed">🖼 Ещё скриншоты скоро</div>
+    </div>
+  </div>
+</section>
+
+<section id="rules">
+  <div class="wrap">
+    <h2>Правила сервера</h2>
+    <p class="sub">Коротко и человечно. Главное правило простое: не порть другим игру.</p>
+    <ul class="rules">
+      <li><b>PVE:</b> рейды на чужие базы и убийство ради добычи запрещены. Дружественный обмен — приветствуется.</li>
+      <li><b>Читы и эксплойты:</b> нулевая толерантность. Сообщай админам о багах.</li>
+      <li><b>Уважение:</b> без оскорблений и токсичности в чате. Мир и так суров.</li>
+      <li><b>Базы:</b> не занимай точки спавна и общественные места надолго.</li>
+      <li><b>Мусор:</b> не мусори и не бросай вещи где попало — игровой «свалки» замедляют сервер и портят вид. Утилизируй мусор правильно: на трейдерах есть бочки-чинилки и мусорки, куда лишнее можно сложить или переработать.</li>
+      <li><b>Боты:</b> на сервере есть боты-патрули-одиночки, но они плохо стреляют — новичка они вряд ли убьют. С них можно взять более-менее приличный лут для старта. Убить их возможно даже с пистолета, но лучше делать это издалека: вблизи они могут убить.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="start">
+  <div class="wrap">
+    <h2>Новичкам: с чего начать</h2>
+    <p class="sub">Простой чек-лист, чтобы быстро освоиться и не потерять всё в первый же день.</p>
+    <div class="grid g2">
+      <div class="card"><h3>1 · Выжить</h3><p>Найди воду и еду, подбери что-то для самообороны. Голод и жажда — первые враги новичка.</p></div>
+      <div class="card"><h3>2 · Снаряга</h3><p>Осмотри дома и сараи — там лут. Не рискуй зря, пока нет оружия.</p></div>
+      <div class="card"><h3>3 · Боты</h3><p>С патрулей-одиночек можно взять неплохой стартовый лут, но убивать их лучше издалека — вблизи опасны.</p></div>
+      <div class="card"><h3>4 · Трейдеры</h3><p>На Green Mountain и в Kumyrna есть трейдеры. Продай лишнее, купи нужное. Деньги — рубли MAODev.</p></div>
+      <div class="card"><h3>5 · Техника</h3><p>Ставь машины в гараж RFGARAGE на хранение — иначе через 4 дня они вернутся туда сами.</p></div>
+      <div class="card"><h3>6 · База</h3><p>Строй укрепления BVB, добавь солнечные панели. Не занимай точки спавна.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="traders">
+  <div class="wrap">
+    <h2>Трейдеры и координаты</h2>
+    <p class="sub">Местоположения торговцев «от Джонса». Используй координаты для навигации по карте.</p>
+    <div class="drop">
+
+      <div class="trader">
+        <div class="trow"><span class="loc">Green Mountain 🗻</span><span><code>Трейдеры</code></span></div>
+        <div class="muted" style="margin-top:8px">Позиция: <code>3708.71, 403.15, 5974.79</code></div>
+      </div>
+
+      <div class="trader">
+        <div class="trow"><span class="loc">Kumyrna 🏕</span><span><code>Трейдеры</code></span></div>
+        <div class="muted" style="margin-top:8px">Позиция: <code>8359.22, 292.03, 5973.69</code></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div style="background:var(--panel2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0;text-align:center">
+  <div class="wrap">
+    <p style="margin:0;color:var(--hl);font-weight:700;font-size:1.15rem">🗺 Не знаешь, что делать дальше? Загляни в гайды ниже.</p>
+  </div>
+</div>
+
+<section id="guides">
+  <div class="wrap">
+    <h2>Гайды по модам</h2>
+    <p class="sub">Короткие инструкции по главным модам сервера. Полный список совпадает с загрузкой сервера.</p>
+    <div class="grid g2">
+
+      <div class="card">
+        <h3>🧬 DayZBossMod_V2 — боссы</h3>
+        <p>На карте появляются сильные босс-зомби с элитным лутом. Обычно их замечают по звуку и следам. Убить босса в одиночку тяжело — зови напарников, готовь броню и патроны.</p>
+      </div>
+
+      <div class="card">
+        <h3>☢️ OFG Nuclear Zone — заражённые зоны</h3>
+        <p>По карте есть ядерные зоны с токсичным воздухом и сильными зомби. Внутри — редкий лут (оружие, медицина, деньги). Обязательно надевай противогаз/НБК-костюм и не задерживайся надолго.</p>
+      </div>
+
+      <div class="card">
+        <h3>✈️ W_AirDrop — аирдропы</h3>
+        <p>Самолёт сбрасывает контейнер со снаряжением в случайной точке. Контейнер можно открыть инструментом (отмычкой) или дождаться автовскрытия. Вокруг дропа появляются зомби — расчисти площадку перед сбором лута.</p>
+      </div>
+
+      <div class="card">
+        <h3>💥 CDS_PlaneCrash — крушения самолётов</h3>
+        <p>Падают самолёты с военным лутом. Вокруг обломков много зомби и охраны. Лут — в контейнерах и ящиках. Быстрый доступ к редким припасам, но и высокий риск.</p>
+      </div>
+
+      <div class="card">
+        <h3>🐟 FC_Fish_Equip — рыбалка</h3>
+        <p>Лови более 20 видов рыбы удочкой FC. Используй блёсны/наживку из контейнеров мода. Пойманную рыбу можно разделать на филе и пожарить. Трофеи вешаются на стену базы.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏦 AdvancedBankingV2 — банк</h3>
+        <p>Вкладывай и снимай рубли в банкоматах. Деньги защищены от потери при смерти. Банкоматы расположены у трейдеров и в городах.</p>
+      </div>
+
+      <div class="card">
+        <h3>🚪 BunkerStorozhCherno — бункеры</h3>
+        <p>На карте есть бункеры с ценным лутом и укрытием. Сейчас они в бета-тесте — будь готов к возможным недоработкам и сообщай о багах администрации.</p>
+      </div>
+
+      <div class="card">
+        <h3>📈 ZensSkillPerkTree — прокачка</h3>
+        <p>Выполняй действия (охота, стройка, стрельба, рыбалка) — получай опыт и открывай перки в дереве навыков. Чем дольше живёшь и активнее играешь — тем сильнее персонаж.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌿 AgricultureCore + CannabisPlus — ферма</h3>
+        <p>Сажай семена в грядки, ухаживай, собирай урожай. CannabisPlus добавляет растения с разными эффектами. Излишки можно продать трейдеру за рубли.</p>
+      </div>
+
+      <div class="card">
+        <h3>💊 AdvancedMedicinesAndItems — медицина</h3>
+        <p>Расширенный набор медикаментов и состояний. Лечи разные травмы правильными препаратами, следи за здоровьем — стандартных пластырей теперь мало.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔨 BVB Buildingfortification / BVBModularBuilding + BuilderItems — стройка</h3>
+        <p>Модульное строительство: возводи укрепления, стены, полы и конструкции из разных материалов. Ставь фундамент первым, усиливайте их модулями BVB — так база дольше держит урон и защищает от зомби.</p>
+      </div>
+
+      <div class="card">
+        <h3>☀️ SolarPanelPowerSystem — электричество</h3>
+        <p>Ставь солнечные панели и генераторы, чтобы запитывать освещение и устройства на базе. Днём накапливай заряд, ночью используй его. Панели удобнее в солнечных открытых местах.</p>
+      </div>
+
+      <div class="card">
+        <h3>🔧 RFGARAGE — гараж</h3>
+        <p>В гараже можно хранить машины — это обязательно. Если не поставить технику в гараж на хранение, через 4 дня она автоматически вернётся туда. Заходи в гараж и сохраняй свои машины, чтобы не терять их.</p>
+      </div>
+
+      <div class="card">
+        <h3>🛡️ EverDawn_Vehicle_Security — защита авто</h3>
+        <p>Устанавливай устройства защиты/сигнализации на машины, чтобы труднее было угнать или разобрать. Помни: на PVE главное — не дать зомби разнести тачку и зафиксировать доступ.</p>
+      </div>
+
+      <div class="card">
+        <h3>💵 MAODev Money — рубли</h3>
+        <p>Деньги в игре — купюры MAODev разных номиналов (1, 5, 10 … 5000). Носи с собой только то, что нужно — при смерти остальное теряется. Обменивай крупные в эквивалент мелочи у трейдеров.</p>
+      </div>
+
+      <div class="card">
+        <h3>🤝 Trader (от Джонса) — торговля</h3>
+        <p>Трейдеры работают на рублях MAODev. Продавай найденный лут и еду, покупай нужное снаряжение и технику. Подойди вплотную и открой меню торговли. Цены и наличие смотри прямо у торговца.</p>
+      </div>
+
+      <div class="card">
+        <h3>📻 OMD_Radio — радио</h3>
+        <p>Магнитофон можно купить у трейдера, а кассеты — только найти в мире. Кассеты редкие: за них дают около 20 000 рублей. Ищи их внимательно — ценная добыча.</p>
+      </div>
+
+      <div class="card">
+        <h3>🍳 CookZ — готовка</h3>
+        <p>Приготавливай еду на костре: следи за температурой блюда, чтобы оно не подгорело или не осталось сырым. Готовая еда лучше насыщает и лечит. Экспериментируй с рецептами и прожаркой.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏕️ RaG_Hunting_Cabin — охотничьи домики</h3>
+        <p>Охотничьи домики можно приобрести только у трейдера — купи и поставь для временного укрытия и хранения. Проверяй их в пути.</p>
+      </div>
+
+      <div class="card">
+        <h3>🏃 SMStamina / SMADMINTOOLS — стамина и админ-инструменты</h3>
+        <p>SMStamina меняет стамину (бег/восстановление), SMADMINTOOLS — панель администрации. Для игроков важно следить за выносливостью: не беги без остановки, отдыхай, чтобы не выдохнуться в плохой момент.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="wrap cta" style="padding-bottom:8px;justify-content:center;gap:12px">
+  <a class="btn primary discord" href="https://discord.gg/sW8YTJHXZm" target="_blank" rel="noopener" style="font-size:1rem;padding:13px 28px">Присоединиться в Discord</a>
+  <button id="copyIpBtn" onclick="copyIP()" class="btn" style="transform:none;font-size:1rem;padding:13px 28px;cursor:pointer">📋 Скопировать IP</button>
+</div>
+
+<section id="community">
+  <div class="wrap">
+    <h2>Сообщество и Discord</h2>
+    <p class="sub">Наш Discord — место для общения, анонсов и помощи. Будь приятен, и всё будет хорошо.</p>
+    <div class="grid g2">
+
+      <div class="card">
+        <h3>💬 О Discord-канале</h3>
+        <p>Заходи общаться, узнавать новости сервера, задавать вопросы и находить напарников. Здесь же публикуются анонсы событий и обновлений. Кнопка подключения — над этим блоком.</p>
+      </div>
+
+      <div class="card">
+        <h3>📜 Правила Discord</h3>
+        <ul class="rules" style="margin-top:6px">
+          <li><b>Уважение:</b> не оскорбляй и не токсичь — это влияет на репутацию на сервере.</li>
+          <li><b>Не спамь:</b> без флуда, рекламы и не по теме в общих каналах.</li>
+          <li><b>Помощь:</b> о багах пиши в отдельный канал, с описанием и скрином.</li>
+          <li><b>Правило сервера:</b> что запрещено в игре — запрещено и в Discord.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="support">
+  <div class="wrap">
+    <h2>Поддержка и контакты</h2>
+    <p class="sub">Благодарим за любую помощь — и всегда на связи.</p>
+    <div class="grid g2">
+
+      <div class="card">
+        <h3>❤️ Донат</h3>
+        <p>Сервер разрабатывается одним человеком. Донат — это максимум поддержка проекта, не больше: никаких привилегий и преимуществ за деньги, все на равных. Любая сумма помогает серверу жить и развиваться.</p>
+      </div>
+
+      <div class="card">
+        <h3>📞 Связаться с админом</h3>
+        <p>Написать напрямую можно через Discord-канал или в Steam — ник админа: <code style="color:var(--hl);font-family:Consolas,monospace">Horsa</code>. По делу отвечу быстро.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <h2>Как подключиться</h2>
+    <p class="sub">Загрузи нужные моды в лаунчере и заходи — порядок важен.</p>
+    <div class="card">
+      <p>1. В лаунчере DayZ выбери пресет сервера и убедись, что моды загружены в том же порядке.<br>
+      2. Следи за загрузкой модов — они нужны, чтобы войти.<br>
+      3. Подключись по IP и переживи первый день. Встретимся на Green Mountain у трейдеров.</p>
+    </div>
+    <div class="card" style="margin-top:16px;background:var(--panel)">
+      <p style="margin:0"><strong>IP для подключения:</strong> <code>92.118.11.49:28447</code></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>PVE TOMSK • PVE DayZ Chernarus • создан с MultiTool<br>Creator: Danila Horsa</p>
+  </div>
+</footer>
+
+<button id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">↑</button>
+
+<script>
+  function copyIP(){
+    var ip = "92.118.11.49:28447";
+    var done = function(){};
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ip).then(function(){ done(); }).catch(function(){ fallbackCopy(ip, done); });
+    } else { fallbackCopy(ip, done); }
+    var btn = document.getElementById("copyIpBtn");
+    if(btn){ var old=btn.textContent; btn.textContent="✓ Скопировано"; setTimeout(function(){ btn.textContent=old; }, 1500); }
+  }
+  function fallbackCopy(text, cb){
+    var ta=document.createElement("textarea"); ta.value=text;
+    ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); }catch(e){}
+    document.body.removeChild(ta); cb && cb();
+  }
+  (function(){
+    var sections = document.querySelectorAll("section");
+    var toTop = document.getElementById("toTop");
+    if (window.IntersectionObserver) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      sections.forEach(function(s){ io.observe(s); });
+    } else {
+      sections.forEach(function(s){ s.classList.add("visible"); });
+    }
+    function onScroll(){
+      if (toTop) toTop.classList.toggle("show", (window.scrollY || document.documentElement.scrollTop) > 400);
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  })();
+</script>
+
+</body>
+</html>
