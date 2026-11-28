@@ -18,6 +18,19 @@
     --danger:#c6504a;
     --hl:#f0d489;
   }
+  html[data-theme="light"]{
+    --bg:#f4f5f7;
+    --panel:#ffffff;
+    --panel2:#eceff3;
+    --line:#d7dce3;
+    --text:#1b2230;
+    --muted:#5b6675;
+    --accent:#b0852f;
+    --accent2:#4f8a3d;
+    --hl:#8a641f;
+    --hero-glow:rgba(176,133,47,.10);
+  }
+  .hero{background:radial-gradient(1200px 340px at 50% -40px, var(--hero-glow, rgba(201,162,75,.14)), transparent)}
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.55}
@@ -101,6 +114,7 @@
       <a href="#support">Поддержка</a>
       <a href="#join">Играть</a>
       <a href="#join" class="ip" style="border:1px solid var(--accent);color:var(--accent);padding:5px 12px;border-radius:20px;font-family:Consolas,monospace;font-size:.85rem">92.118.11.49:28447</a>
+      <button id="themeToggle" onclick="toggleTheme()" aria-label="Сменить тему" title="Сменить тему" style="background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.95rem">🌙</button>
     </nav>
   </div>
 </header>
@@ -325,6 +339,75 @@
         <p>SMStamina меняет стамину (бег/восстановление), SMADMINTOOLS — панель администрации. Для игроков важно следить за выносливостью: не беги без остановки, отдыхай, чтобы не выдохнуться в плохой момент.</p>
       </div>
 
+      <div class="card">
+        <h3>📈 ZensSkillPerkTree — прокачка подробно</h3>
+        <p><b>Как получать опыт:</b> за почти любое действие в игре — охоту, стройку, стрельбу, рыбалку, сбор, крафт. Чем чаще и нужнее действие — тем больше опыта падает в соответствующую ветку.</p>
+        <p style="margin-top:8px"><b>Ветки навыков:</b> обычно есть ветки на выживание (голод/жажда меньше падают), бой (урон/точность), строительство (скорость/прочность), торговлю и фермерство. Открыв ветку, ты тратишь полученные очки на её улучшения.</p>
+        <p style="margin-top:8px"><b>Совет:</b> играй разнообразно — прокачивая сразу несколько веток, ты получаешь больше очков быстрее. Зайди в меню перков (клавиша по умолчанию — <code>P</code>) и посмотри, что открыто.</p>
+      </div>
+
+      <div class="card">
+        <h3>🍳 CookZ — готовка подробно</h3>
+        <p><b>Готовь на костре:</b> мясо, рыбу и овощи. В отличие от ванильного DayZ, в CookZ важно следить за <b>прожаркой</b> — у блюда есть температура и стадии готовности.</p>
+        <p style="margin-top:8px"><b>Сырое / недожаренное</b> — недосыщает и может вызвать отравление. <b>Подгоревшее</b> — почти бесполезно и даёт мало питательности. Держи «золотую середину».</p>
+        <p style="margin-top:8px"><b>Совет:</b> следи за таймером и не отходи от костра надолго. Готовая прожаренная еда отлично насыщает и поднимает настроение — идеально после охоты или рыбалки.</p>
+      </div>
+
+      <div class="card">
+        <h3>💊 AdvancedMedicines — медицина подробно</h3>
+        <p><b>Больше состояний:</b> мод добавляет разные типы травм и болезней, а не только «кровь снялась». Ты можешь получить рану, ожог, отравление, перелом, инфекцию и др.</p>
+        <p style="margin-top:8px"><b>Лечи правильно:</b> на каждое состояние — свой препарат. Пластырь закроет пулю, но не вылечит отравление. Изучи инвентарь медикаментов и держи набор под разные случаи.</p>
+        <p style="margin-top:8px"><b>Совет:</b> следи за здоровьем сразу — запущенное состояние лечить сложнее. Дезнифектант, антибиотики, обезболивающие и перевязка — базовый набор каждого выжившего.</p>
+      </div>
+
+      <div class="card">
+        <h3>🐟 FC_Fish_Equip — рыбалка подробно</h3>
+        <p><b>Снаряжение:</b> удочки FC, блёсны и наживка. Удочки есть деревянные и пластиковые, блёсны разного качества — у каждой свой запас прочности (сколько забросов выдержит).</p>
+        <p style="margin-top:8px"><b>Процесс:</b> привяжи блесну, забрось в водоём, жди поклёвку. Поймав рыбу, разделай на филе и поджарь (напр. через CookZ).</p>
+        <p style="margin-top:8px"><b>Виды рыбы:</b> более 20 видов — от мелкой до трофейной. Редкие виды можно продать трейдеру за хорошие рубли, а трофеи — повесить на стену базы. Рыбалка — отличный стартовый источник еды и денег.</p>
+      </div>
+
+      <div class="card">
+        <h3>🌿 AgricultureCore + CannabisPlus — ферма подробно</h3>
+        <p><b>С чего начать:</b> найди или купи семена (у CannabisPlus их несколько видов). Вскопай грядку или используй готовую, посади семя и поливай.</p>
+        <p style="margin-top:8px"><b>Уход:</b> растения надо поливать и ждать созревания. Собрав урожай, можешь переработать и упаковать продукт — некоторые виды продаются трейдеру за хорошие деньги.</p>
+        <p style="margin-top:8px"><b>Совет:</b> ферма даёт стабильный доход и еду без риска. Расширяйся постепенно — чем больше грядок, тем больше прибыль. У AgricultureCore есть и обычные культуры (картофель, кукуруза).</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="calc">
+  <div class="wrap">
+    <h2>🧮 Калькулятор цен трейдера</h2>
+    <p class="sub">Прикинь, сколько получишь за лут или сколько заплатишь у трейдера. Работает в рублях MAODev.</p>
+    <div class="card">
+      <div class="g2" style="display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div>
+          <label for="calcPrice" class="muted" style="font-size:.9rem;display:block;margin-bottom:8px">Цена за 1 шт (руб.):</label>
+          <input id="calcPrice" type="number" min="1" value="125" style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:Consolas,monospace;font-size:1.05rem">
+        </div>
+        <div>
+          <label for="calcQty" class="muted" style="font-size:.9rem;display:block;margin-bottom:8px">Количество, шт:</label>
+          <input id="calcQty" type="number" min="1" max="999" value="10" style="width:100%;padding:11px 14px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font-family:Consolas,monospace;font-size:1.05rem">
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <div style="font-size:1.6rem;font-weight:800;color:var(--hl)" id="calcResult">1 250 ₽</div>
+        <span class="muted" style="font-size:.9rem">₽ = рубли MAODev (1 / 5 / 10 … 5000)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tip">
+  <div class="wrap">
+    <h2>💡 Совет дня</h2>
+    <p class="sub">Жми кнопку — получишь случайный совет для выживания на сервере.</p>
+    <div class="card" style="text-align:center">
+      <p id="tipText" style="font-size:1.15rem;min-height:3.4em;display:flex;align-items:center;justify-content:center;margin:0 0 16px">Нажми, чтобы получить совет 👇</p>
+      <button onclick="showTip()" class="btn primary" style="cursor:pointer">🎲 Другой совет</button>
     </div>
   </div>
 </section>
@@ -438,6 +521,51 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
   })();
+  (function(){
+    var price=document.getElementById("calcPrice"), qty=document.getElementById("calcQty"), res=document.getElementById("calcResult");
+    function upd(){
+      var p=parseFloat(price.value)||0, q=parseInt(qty.value)||0;
+      var sum=p*q;
+      res.textContent = sum.toLocaleString("ru-RU") + " ₽";
+    }
+    if(price&&qty&&res){ price.addEventListener("input",upd); qty.addEventListener("input",upd); upd(); }
+  })();
+  function toggleTheme(){
+    var root=document.documentElement, cur=root.getAttribute("data-theme");
+    var next = (cur==="light") ? "" : "light";
+    if(next==="light"){ root.setAttribute("data-theme","light"); } else { root.removeAttribute("data-theme"); }
+    try{ localStorage.setItem("pve_theme", next); }catch(e){}
+    var b=document.getElementById("themeToggle");
+    if(b) b.textContent = (next==="light") ? "☀️" : "🌙";
+  }
+  (function(){
+    var saved=""; try{ saved=localStorage.getItem("pve_theme")||""; }catch(e){}
+    var root=document.documentElement;
+    if(saved==="light"){ root.setAttribute("data-theme","light"); }
+    var b=document.getElementById("themeToggle");
+    if(b) b.textContent = (saved==="light") ? "☀️" : "🌙";
+  })();
+  var TIPS=[
+    "С базовых ботов-патрулей можно снять неплохой стартовый лут — но стреляй издалека.",
+    "Ставь машину в гараж RFGARAGE на хранение — через 4 дня она вернётся туда сама.",
+    "Ценные кассеты OMD_Radio продаются примерно за 20 000 ₽ — смотри под ногами у трейдеров.",
+    "Начни с еды и воды — голод и жажда первые враги новичка.",
+    "Рубли MAODev носи с собой аккуратно: при смерти часть денег теряется.",
+    "Держи дезинфектант, антибиотики и перевязку — лечить запущенные травмы сложнее.",
+    "Рыбалка FC — отличный стартовый доход и еда: поймал, разделал, пожарил.",
+    "Бункеры сейчас в бета-тесте — будь готов к багам и сообщай о них админу.",
+    "Заглядывай на Green Mountain и в Kumyrna — там трейдеры с рублёвой экономикой.",
+    "Солнечные панели днём копят заряд, ночью — освещают базу и устройства.",
+    "Ферма с семенами даёт стабильный доход без риска — расширяй грядки постепенно.",
+    "Мало кто знает: у разных блёсен FC свой запас прочности — следи за блеснёй.",
+    "Не мусори: на трейдерах есть бочки-чинилки и мусорки для утилизации."
+  ];
+  function showTip(){
+    var el=document.getElementById("tipText");
+    if(!el) return;
+    var idx=Math.floor(Math.random()*TIPS.length);
+    el.textContent = TIPS[idx];
+  }
 </script>
 
 </body>
